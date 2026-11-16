@@ -1,10 +1,10 @@
 /* Kingston College (2A North Street, Kingston) | CIT2011 Web Programming Group Project
   Group members (name | ID# | lab day/time):
-    Member 1 (UI/UX & Master Layout): [Jay - full name] | [ID#] | [day/time]
+    Member 1 (UI/UX & Master Layout): [Prakash Jackson full] | [2304766] | [day/time]
     Member 2: [name] | [ID#] | [day/time]
-    Member 3: [Dejonte Maxwell] | [Maxwell] | [Monday 6:00-8:00pm]
+    Member 3: [name] | [ID#] | [day/time]
     Member 4: [name] | [ID#] | [day/time]
-    Member 5: [name] | [ID#] | [day/time]
+    Member 5: [name] | [ID#] | [day/time] 
    File: admin.js - student registration CRUD, live validation, localStorage & contact inbox. */
 (function () {
   "use strict";
