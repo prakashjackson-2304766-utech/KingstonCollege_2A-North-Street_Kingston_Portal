@@ -5,7 +5,7 @@
     Member 3: [name] | [ID#] | [day/time]
     Member 4: [name] | [ID#] | [day/time]
     Member 5: [name] | [ID#] | [day/time]
-   File: style.css - global stylesheet (tokens, typography, layout, navbar, footer, forms). Used by every page. */
+   File: style.css - global stylesheet (tokens, typography, layout, navbar, footer, forms, admin & finance dashboards). Used by every page. */
 
 /* 1. Design tokens: change colours/spacing here only */
 :root{
@@ -32,6 +32,7 @@ a{color:var(--purple-700)}
 .section--tint{background:var(--purple-100)}
 .skip-link{position:absolute;left:-999px;top:0;background:var(--white);padding:.5rem 1rem;z-index:10}
 .skip-link:focus{left:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 
 /* 3. Buttons */
 .btn{display:inline-block;padding:.7rem 1.4rem;border:2px solid var(--purple-700);border-radius:var(--radius);background:var(--purple-700);color:var(--white);font:600 1rem var(--font-body);text-decoration:none;cursor:pointer}
@@ -40,6 +41,8 @@ a{color:var(--purple-700)}
 .btn--light:hover{background:var(--purple-100);border-color:var(--purple-100)}
 .btn--outline{background:transparent;color:var(--white);border-color:var(--white)}
 .btn--outline:hover{background:var(--white);color:var(--purple-900)}
+.btn--secondary{background:var(--white);color:var(--purple-700);border-color:var(--purple-700)}
+.btn--secondary:hover{background:var(--purple-100);color:var(--purple-900);border-color:var(--purple-900)}
 
 /* 4. Navbar (reusable) */
 .site-header{position:sticky;top:0;z-index:5;background:var(--purple-900);color:var(--white)}
@@ -80,6 +83,7 @@ table{width:100%;border-collapse:collapse}
 th{background:var(--purple-900);color:var(--white);text-align:left}
 th,td{padding:.65rem .75rem;border-bottom:1px solid #d9cdea}
 tbody tr:nth-child(even){background:var(--purple-100)}
+.empty-row td{text-align:center;padding:2rem 1rem;color:var(--muted)}
 
 /* 9. Forms */
 .form{display:grid;gap:1rem}
@@ -103,46 +107,53 @@ input:focus,select:focus,textarea:focus{border-color:var(--purple-500)}
 .copyright{border-top:1px solid var(--purple-700);margin-top:1.5rem;padding-top:1rem;font-size:.9rem}
 
 /* 11. Admin Dashboard, Data Grids & Status Badges */
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-
 .stat-card{display:flex;flex-direction:column;gap:.25rem}
 .stat-label{font-size:.9rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 .stat-value{font-family:var(--font-head);font-size:2rem;color:var(--purple-900);line-height:1.1}
+.stat-value--paid{color:#145a32}
+.stat-value--due{color:var(--danger)}
 
 .admin-layout{align-items:start}
 .form-row-2{gap:.75rem}
 .form-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.25rem}
 
-.btn--secondary{background:var(--white);color:var(--purple-700);border-color:var(--purple-700)}
-.btn--secondary:hover{background:var(--purple-100);color:var(--purple-900);border-color:var(--purple-900)}
-
 .grid-header{display:flex;flex-direction:column;gap:1rem;margin-bottom:1.25rem}
 .grid-controls{display:grid;gap:.75rem}
 
-/* Status Badges */
 .badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.3;white-space:nowrap}
-.badge--active{background:#e3f5ea;color:#145a32;border:1px solid #a9dfbf}
-.badge--pending{background:#fef5e7;color:#7e5109;border:1px solid #f9e79f}
-.badge--hold{background:#fdedec;color:var(--danger);border:1px solid #f5b7b1}
+.badge--active,.badge--paid{background:#e3f5ea;color:#145a32;border:1px solid #a9dfbf}
+.badge--pending,.badge--partial{background:#fef5e7;color:#7e5109;border:1px solid #f9e79f}
+.badge--hold,.badge--outstanding{background:#fdedec;color:var(--danger);border:1px solid #f5b7b1}
 .badge--graduated{background:var(--purple-100);color:var(--purple-900);border:1px solid #d9cdea}
 
-/* Table Action Buttons */
 .table-actions{display:flex;gap:.4rem;flex-wrap:wrap}
 .btn-xs{padding:.3rem .65rem;font-size:.85rem;font-weight:600;border-radius:var(--radius);border:1px solid var(--purple-700);background:var(--white);color:var(--purple-700);cursor:pointer}
-.btn-xs:hover{background:var(--purple-700);color:var(--white)}
+.btn-xs:hover:not(:disabled){background:var(--purple-700);color:var(--white)}
+.btn-xs:disabled{opacity:.55;cursor:not-allowed}
 .btn-xs--danger{border-color:var(--danger);color:var(--danger)}
 .btn-xs--danger:hover{background:var(--danger);color:var(--white)}
 
-.empty-row td{text-align:center;padding:2rem 1rem;color:var(--muted)}
+/* 12. Financial Accounting, Tuition Ledgers & Universal Search Cards */
+.search-panel{margin-top:.5rem}
+.search-bar-grid{margin-bottom:1rem}
+.search-results-meta{margin-bottom:.75rem}
 
-@media (min-width:768px){
-  .grid-controls{grid-template-columns:2fr 1fr}
-}
-@media (min-width:1024px){
-  .admin-layout{grid-template-columns:1fr 1.85fr}
-}
+.result-cards{gap:1rem}
+.profile-card{border:1px solid #d9cdea;border-left:5px solid var(--purple-700);border-radius:var(--radius);padding:1rem;background:var(--white);display:flex;flex-direction:column;gap:.5rem}
+.profile-card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.profile-card__id{font-size:.85rem;font-weight:700;color:var(--purple-700)}
+.profile-card__name{font-family:var(--font-head);font-size:1.15rem;color:var(--purple-900);margin:0}
+.profile-card__meta{font-size:.92rem;color:var(--muted);margin:0}
+.profile-card__finance{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding-top:.5rem;border-top:1px solid #efe8f7;font-size:.9rem}
+.profile-card__finance span{display:block;font-size:.78rem;color:var(--muted)}
 
-/* 12. Responsive breakpoints (mobile-first) */
+.finance-layout{align-items:start}
+.finance-tables{display:grid;gap:var(--gap)}
+.num-col{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.balance-due{color:var(--danger);font-weight:700}
+.balance-clear{color:#145a32;font-weight:700}
+
+/* 13. Responsive breakpoints (mobile-first) */
 @media (min-width:768px){
   .nav-toggle{display:none}
   .nav-menu{display:flex!important;flex-basis:auto;gap:.25rem;align-items:center}
@@ -154,6 +165,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--purple-500)}
   .facts dd{margin:0}
   .footer-grid{grid-template-columns:2fr 1fr 1fr}
   .contact-layout{grid-template-columns:3fr 2fr}
+  .grid-controls{grid-template-columns:2fr 1fr}
+}
+@media (min-width:1024px){
+  .admin-layout{grid-template-columns:1fr 1.85fr}
+  .finance-layout{grid-template-columns:1fr 2fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.site-header,.site-footer,.nav-toggle{display:none}}
