@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<!-- Kingston College (2A North Street, Kingston) | CIT2011 Web Programming Group Project
+  Group members (name | ID# | lab day/time):
+    Member 1 (UI/UX and Master Layout): Prakash Jackson | 2304766 | Monday 6:00-8:00pm
+    Member 2 (Authentication & State Database): Aryann Buddoo | 2111004 | Monday 6:00-8:00pm
+    Member 3 (Administrative Interface Developer): Dejonte Maxwell | 2301519 | Monday 6:00-8:00pm
+    Member 4 (Instructor Workflow Specialist): Miessa Wright | 2300715 | Monday 6:00-8:00pm
+  File: finance-dashboard.html - tuition ledger, payment posting and student search. Only the admin role may open it.
+  Links to: ../js/shared.js, ../js/auth.js (route guard and database), ../js/ui.js, ../js/finance.js, admin-dashboard.html (student data source) -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tuition ledger, fee payment status tracking and universal student search for Kingston College.">
+<title>Finance &amp; Tuition Ledger | Kingston College Portal</title>
+<link rel="icon" type="image/png" href="../images/kc-crest.png">
+<!-- Route guard: auth.js reads this tag and only lets these roles in: admin -->
+<meta name="portal-role" content="admin">
+<!-- Shared helpers, then the state database and sign-in logic (auth.js also runs the route guard) -->
+<script src="../js/shared.js"></script>
+<script src="../js/auth.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<!-- Skip link: lets keyboard users jump to #mainContent -->
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<!-- Navbar: same markup on every page; the hamburger button is wired by ui.js and Log out clears the session (ui.js) -->
+<header class="site-header">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img class="crest" src="../images/kc-crest.png" alt="KC crest" width="44" height="44"><span>Kingston College</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="admin-dashboard.html">Admin Panel</a></li>
+      <li><a href="teacher-dashboard.html">Teacher Panel</a></li>
+      <li><a href="finance-dashboard.html" aria-current="page">Tuition Ledger</a></li>
+      <li><a class="nav-login" href="login.html" data-logout>Log out</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="mainContent">
+  <!-- Page banner: purple title strip -->
+  <section class="page-banner">
+    <div class="container">
+      <h1>Financial Accounting &amp; Tuition Ledger</h1>
+    </div>
+  </section>
+  <!-- KPI cards: #totalBilled, #totalCollected and #totalOutstanding are filled by renderDashboard() in finance.js -->
+  <section class="section section--tint" aria-labelledby="financeSummaryTitle">
+    <div class="container">
+      <h2 id="financeSummaryTitle">Bursary &amp; tuition summary</h2>
+      <div class="grid grid--3">
+        <article class="panel stat-card">
+          <span class="stat-label">Total Billed (JMD)</span>
+          <strong class="stat-value" id="totalBilled">$0.00</strong>
+        </article>
+        <article class="panel stat-card">
+          <span class="stat-label">Total Collected (JMD)</span>
+          <strong class="stat-value stat-value--paid" id="totalCollected">$0.00</strong>
+        </article>
+        <article class="panel stat-card">
+          <span class="stat-label">Outstanding Balance (JMD)</span>
+          <strong class="stat-value stat-value--due" id="totalOutstanding">$0.00</strong>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Universal search: #universalQuery and #feeStatusFilter filter the profile cards in #searchResultCards (finance.js) -->
+  <section class="section" aria-labelledby="universalSearchTitle">
+    <div class="container">
+      <h2 id="universalSearchTitle">Universal student &amp; account search</h2>
+      <p class="hint">Query student profiles, house assignments, and fee balances across all portal data stores by ID, name, form, or campus.</p>
+      <div class="panel search-panel">
+        <div class="grid grid--2 search-bar-grid">
+          <div class="field">
+            <label for="universalQuery">Search student profile</label>
+            <input type="search" id="universalQuery" placeholder="Enter ID (e.g. KC-2026-001), student name, house, or form...">
+          </div>
+          <div class="field">
+            <label for="feeStatusFilter">Filter by payment status</label>
+            <select id="feeStatusFilter">
+              <option value="">All payment statuses</option>
+              <option value="Paid">Paid in Full</option>
+              <option value="Pending">Pending (part paid)</option>
+              <option value="Outstanding">Outstanding</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-results-meta">
+          <span class="hint">Matching profiles: <strong id="searchMatchCount">0</strong></span>
+        </div>
+        <div class="grid grid--2 result-cards" id="searchResultCards" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <!-- Ledger area: payment form on the left, ledger and transaction tables on the right -->
+  <section class="section section--tint" aria-labelledby="ledgerTitle">
+    <div class="container grid finance-layout">
+      <!-- Payment form (#paymentForm): the student list #ledgerStudentSelect is filled from kcStudents by finance.js; posting saves to kcLedger and kcTransactions -->
+      <aside class="panel" aria-labelledby="paymentFormTitle">
+        <h2 id="paymentFormTitle">Post tuition payment</h2>
+        <p class="hint">Select a registered student to record a JMD payment or adjust billed fees.</p>
+        <form class="form" id="paymentForm" novalidate>
+          <div class="field">
+            <label for="ledgerStudentSelect">Student account</label>
+            <select id="ledgerStudentSelect" name="ledgerStudentSelect" required data-error="Select a student account.">
+              <option value="">Select student</option>
+            </select>
+            <span class="error" id="ledgerStudentSelectError" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="paymentAmount">Payment amount (JMD $)</label>
+            <input type="number" id="paymentAmount" name="paymentAmount" required min="1" step="0.01"
+                   placeholder="e.g. 25000" data-error="Enter a valid payment amount greater than 0.">
+            <span class="error" id="paymentAmountError" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="paymentMethod">Payment method</label>
+            <select id="paymentMethod" name="paymentMethod" required data-error="Choose a payment method.">
+              <option value="Bank Transfer">Bank Transfer (NCB / Scotiabank)</option>
+              <option value="Bursary Cash/Card">Bursary Office (Card / Cash)</option>
+              <option value="Online Portal">Online Portal</option>
+              <option value="Scholarship / Grant">Scholarship / Grant Credit</option>
+            </select>
+            <span class="error" id="paymentMethodError" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="receiptRef">Receipt / Reference #</label>
+            <input type="text" id="receiptRef" name="receiptRef" required placeholder="RCP-2026-101"
+                   pattern="[A-Za-z0-9\-]{3,25}" data-error="Enter a valid receipt reference (letters, numbers, hyphens).">
+            <span class="error" id="receiptRefError" aria-live="polite"></span>
+          </div>
+          <button class="btn" type="submit">Post payment to ledger</button>
+          <p class="status" id="financeStatus" role="status" hidden></p>
+        </form>
+      </aside>
+      <!-- Ledger table (#ledgerTableBody) and recent transaction log (#transactionTableBody), both filled by finance.js. Status badges: Paid, Pending (part paid), Outstanding -->
+      <div class="finance-tables">
+        <div class="panel">
+          <h2 id="ledgerTitle">Student tuition ledger</h2>
+          <p class="hint">Annual school contribution &amp; auxiliary fee balances (JMD). Click "Select" to post a payment.</p>
+          <div class="table-wrap">
+            <table id="ledgerTable">
+              <caption class="hint">Tuition balances across registered Kingston College students</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID #</th>
+                  <th scope="col">Student</th>
+                  <th scope="col">Total Fee</th>
+                  <th scope="col">Paid</th>
+                  <th scope="col">Balance</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel transaction-panel">
+          <h2 id="txTitle">Recent transaction log</h2>
+          <p class="hint">Chronological audit trail of posted tuition payments.</p>
+          <div class="table-wrap">
+            <table id="transactionTable">
+              <caption class="hint">Posted tuition receipts</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Receipt #</th>
+                  <th scope="col">Student</th>
+                  <th scope="col">Method</th>
+                  <th scope="col">Amount (JMD)</th>
+                  <th scope="col">Date</th>
+                </tr>
+              </thead>
+              <tbody id="transactionTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- Footer: same markup on every page; the year in #footerYear is filled by ui.js -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h2>Kingston College</h2>
+      <address>2A North Street, Kingston C.S.O., Jamaica<br>Tel: (876) 922-5929</address>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+    </div>
+    <div>
+      <h2>Portal</h2>
+      <ul><li><a href="login.html">Portal login</a></li><li><a href="forgot-password.html">Forgot password</a></li></ul>
+    </div>
+  </div>
+  <div class="container copyright">&copy; <span id="footerYear">2026</span> Kingston College School Portal. A UTech, Jamaica CIT2011 student project.</div>
+</footer>
+<!-- Scripts: ui.js runs on every page; the page script (if any) holds that page's logic -->
+<script src="../js/ui.js"></script>
+<script src="../js/finance.js"></script>
+</body>
+</html>

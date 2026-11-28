@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Kingston College (2A North Street, Kingston) | CIT2011 Web Programming Group Project
+  Group members (name | ID# | lab day/time):
+    Member 1 (UI/UX and Master Layout): Prakash Jackson | 2304766 | Monday 6:00-8:00pm
+    Member 2 (Authentication & State Database): Aryann Buddoo | 2111004 | Monday 6:00-8:00pm
+    Member 3 (Administrative Interface Developer): Dejonte Maxwell | 2301519 | Monday 6:00-8:00pm
+    Member 4 (Instructor Workflow Specialist): Miessa Wright | 2300715 | Monday 6:00-8:00pm
+  File: contact.html - public contact form plus campus addresses and office hours.
+  Links to: ../js/shared.js, ../js/auth.js (storage helpers), ../js/ui.js, ../js/contact.js (validates and saves messages), admin-dashboard.html (reads saved messages) -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Send a message to Kingston College admissions, finance or academic offices.">
+<title>Contact Us | Kingston College Portal</title>
+<link rel="icon" type="image/png" href="../images/kc-crest.png">
+<!-- Shared helpers, then the state database and sign-in logic (auth.js also runs the route guard) -->
+<script src="../js/shared.js"></script>
+<script src="../js/auth.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<!-- Skip link: lets keyboard users jump to #mainContent -->
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<!-- Navbar: same markup on every page; the hamburger button is wired by ui.js and Log out clears the session (ui.js) -->
+<header class="site-header">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img class="crest" src="../images/kc-crest.png" alt="KC crest" width="44" height="44"><span>Kingston College</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+      <li><a class="nav-login" href="login.html">Portal login</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="mainContent">
+  <!-- Page banner: purple title strip -->
+  <section class="page-banner"><div class="container"><h1>Contact us</h1></div></section>
+  <!-- Contact area: form on the left and visit details on the right -->
+  <section class="section">
+    <div class="container grid contact-layout">
+      <!-- Contact form: checked live and saved by contact.js to the kcContactMessages key, which the admin inbox in admin-dashboard.html reads -->
+      <form class="form" id="contactForm" novalidate>
+        <h2>Send a message</h2>
+        <p class="hint">All fields are required unless marked optional.</p>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" required minlength="2" maxlength="60" autocomplete="name"
+                 pattern="[A-Za-z][A-Za-z '\-]{1,59}" data-error="Use letters, spaces, apostrophes or hyphens only.">
+          <span class="error" id="fullNameError" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="name@example.com"
+                 data-error="Enter an email like name@example.com.">
+          <span class="error" id="emailError" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="876-555-1234"
+                 pattern="(\+?1[ \-]?)?\(?876\)?[ \-]?[0-9]{3}[ \-]?[0-9]{4}" data-error="Use a Jamaican number, for example 876-555-1234.">
+          <span class="error" id="phoneError" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="topic">Enquiry type</label>
+          <select id="topic" name="topic" required data-error="Choose an enquiry type.">
+            <option value="">Select one</option>
+            <option>Admissions</option>
+            <option>Fees and finance</option>
+            <option>Academics and curriculum</option>
+            <option>General enquiry</option>
+          </select>
+          <span class="error" id="topicError" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required minlength="20" maxlength="500"></textarea>
+          <span class="hint"><span id="messageCount">0</span> / 500 characters (minimum 20)</span>
+          <span class="error" id="messageError" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="consent" name="consent" required data-error="Tick the box to continue."> I agree that the school may contact me about this message.</label>
+          <span class="error" id="consentError" aria-live="polite"></span>
+        </div>
+        <button class="btn" type="submit">Send message</button>
+        <p class="status" id="formStatus" role="status" hidden></p>
+      </form>
+      <!-- Visit or call panel: static addresses, phone number and office hours -->
+      <aside class="panel" aria-labelledby="visitTitle">
+        <h2 id="visitTitle">Visit or call</h2>
+        <address>
+          <strong>North Street campus (main)</strong><br>2A North Street, Kingston C.S.O.<br><br>
+          <strong>Melbourne Park campus</strong><br>13 Upper Elletson Road, Kingston C.S.O.<br><br>
+          <strong>Telephone</strong><br>(876) 922-5929
+        </address>
+        <p><strong>Office hours:</strong> Monday to Friday, 8:00 a.m. to 4:00 p.m.</p>
+        <p>For admissions, choose Admissions in the form and include the student's age and current school.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+<!-- Footer: same markup on every page; the year in #footerYear is filled by ui.js -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h2>Kingston College</h2>
+      <address>2A North Street, Kingston C.S.O., Jamaica<br>Tel: (876) 922-5929</address>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+    </div>
+    <div>
+      <h2>Portal</h2>
+      <ul><li><a href="login.html">Portal login</a></li><li><a href="forgot-password.html">Forgot password</a></li></ul>
+    </div>
+  </div>
+  <div class="container copyright">&copy; <span id="footerYear">2026</span> Kingston College School Portal. A UTech, Jamaica CIT2011 student project.</div>
+</footer>
+<!-- Scripts: ui.js runs on every page; the page script (if any) holds that page's logic -->
+<script src="../js/ui.js"></script>
+<script src="../js/contact.js"></script>
+</body>
+</html>

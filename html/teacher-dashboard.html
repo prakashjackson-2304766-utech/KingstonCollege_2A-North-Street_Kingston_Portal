@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!-- Kingston College (2A North Street, Kingston) | CIT2011 Web Programming Group Project
+  Group members (name | ID# | lab day/time):
+    Member 1 (UI/UX and Master Layout): Prakash Jackson | 2304766 | Monday 6:00-8:00pm
+    Member 2 (Authentication & State Database): Aryann Buddoo | 2111004 | Monday 6:00-8:00pm
+    Member 3 (Administrative Interface Developer): Dejonte Maxwell | 2301519 | Monday 6:00-8:00pm
+    Member 4 (Instructor Workflow Specialist): Miessa Wright | 2300715 | Monday 6:00-8:00pm
+  File: teacher-dashboard.html - teacher panel: batch grade entry for the teacher's own subjects and printable report cards. Only the teacher and admin roles may open it.
+  Links to: ../js/shared.js, ../js/auth.js (route guard, session and database), ../js/ui.js, ../js/teacher.js, admin-dashboard.html (student data source) -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Teacher control panel for managing subjects, student grades and report cards at Kingston College.">
+<title>Teacher Dashboard | Kingston College Portal</title>
+<link rel="icon" type="image/png" href="../images/kc-crest.png">
+<!-- Route guard: auth.js reads this tag and only lets these roles in: teacher,admin -->
+<meta name="portal-role" content="teacher,admin">
+<!-- Shared helpers, then the state database and sign-in logic (auth.js also runs the route guard) -->
+<script src="../js/shared.js"></script>
+<script src="../js/auth.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<!-- Skip link: lets keyboard users jump to #mainContent -->
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<!-- Navbar: same markup on every page; the hamburger button is wired by ui.js and Log out clears the session (ui.js) -->
+<header class="site-header">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img class="crest" src="../images/kc-crest.png" alt="KC crest" width="44" height="44"><span>Kingston College</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="teacher-dashboard.html" aria-current="page">Teacher Panel</a></li>
+      <li><a class="nav-login" href="login.html" data-logout>Log out</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="mainContent">
+  <!-- Page banner: purple title strip -->
+  <section class="page-banner">
+    <div class="container">
+      <h1>Teacher Control Panel</h1>
+    </div>
+  </section>
+  <!-- KPI cards: #teacherStudentCount, #teacherSubjectCount and #teacherGradeCount are set by updateDashboardStats() in teacher.js -->
+  <section class="section section--tint" aria-labelledby="teacherStatsTitle">
+    <div class="container">
+      <h2 id="teacherStatsTitle">Teacher registry overview</h2>
+      <div class="grid grid--3 teacher-stats">
+        <article class="panel stat-card">
+          <span class="stat-label">Students Available</span>
+          <strong class="stat-value" id="teacherStudentCount">0</strong>
+        </article>
+        <article class="panel stat-card">
+          <span class="stat-label">Subjects Available</span>
+          <strong class="stat-value" id="teacherSubjectCount">0</strong>
+        </article>
+        <article class="panel stat-card">
+          <span class="stat-label">Grades Recorded</span>
+          <strong class="stat-value" id="teacherGradeCount">0</strong>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Grade management: pickers on the left, batch grade entry table on the right (teacher.js); layout reuses the admin dashboard grid -->
+  <section class="section" aria-labelledby="gradeManagementTitle">
+    <div class="container grid admin-layout">
+      <!-- Pickers (#teacherGradeForm): the subject list is limited to the teacher's assigned subjects, the subject fills the forms, the form fills the students (cascading dropdowns in teacher.js); students come from the kcStudents key saved by admin.js -->
+      <aside class="panel" aria-labelledby="gradeManagementTitle">
+        <h2 id="gradeManagementTitle">Grade Management</h2>
+        <p class="hint">Choose a subject, then a form. Leave the student on all students to grade the whole class at once, or pick one student.</p>
+        <form class="form" id="teacherGradeForm" novalidate>
+          <div class="field">
+            <label for="subjectSelect">Subject</label>
+            <select id="subjectSelect" name="subject" required>
+              <option value="">Select subject</option>
+            </select>
+            <span class="error" id="subjectError" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="classSelect">Form / Class</label>
+            <select id="classSelect" name="class" required disabled>
+              <option value="">Select form</option>
+            </select>
+            <span class="error" id="classError" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="studentSelect">Student (optional)</label>
+            <select id="studentSelect" name="student" required disabled>
+              <option value="">All students in this form</option>
+            </select>
+            <span class="error" id="studentError" aria-live="polite"></span>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="button" id="loadClassBtn">Load Class</button>
+          </div>
+          <p class="status" id="teacherStatus" role="status" hidden></p>
+        </form>
+      </aside>
+      <div class="panel">
+        <div class="grid-header">
+          <div>
+            <h2>Assessment Grade Entry</h2>
+            <p class="hint">Enter scores for the whole class, then save them in one go.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <!-- Grade table: Load Class draws one row per student (buildGradeRow in teacher.js); Save Grades stores every row at once in the kcGrades key -->
+          <table id="gradeTable" class="teacher-grade-table">
+            <caption class="hint">Class assessment grades and calculated final results</caption>
+            <thead>
+              <tr>
+                <th scope="col">Student</th>
+                <th scope="col">Assessment 1<br>20%</th>
+                <th scope="col">Assessment 2<br>20%</th>
+                <th scope="col">Exam<br>60%</th>
+                <th scope="col">Final Score</th>
+                <th scope="col">Grade</th>
+              </tr>
+            </thead>
+            <tbody id="gradeTableBody"></tbody>
+          </table>
+        </div>
+        <div class="form-actions teacher-grade-actions">
+          <button class="btn" type="button" id="saveGradesBtn">Save Grades</button>
+          <button class="btn btn--secondary" type="button" id="clearGradesBtn">Clear Grades</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Report card generator: #reportStudentSelect builds the card in #reportCard (generateReportCard() in teacher.js); the Print button calls window.print() -->
+  <section class="section section--tint" aria-labelledby="reportCardTitle">
+    <div class="container">
+      <h2 id="reportCardTitle">Report Card Generator</h2>
+      <div class="panel">
+        <div class="grid-header">
+          <div>
+            <h2>Generate Student Report Card</h2>
+            <p class="hint">Select a student to compile academic performance metrics.</p>
+          </div>
+          <div class="grid-controls">
+            <div class="field">
+              <label for="reportStudentSelect">Student</label>
+              <select id="reportStudentSelect">
+                <option value="">Select student</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="status" id="reportStatus" role="status" hidden></p>
+        <div id="reportCard" class="report-card" hidden>
+          <div class="report-card-header">
+            <div>
+              <h2>Kingston College</h2>
+              <p>Student Academic Report Card</p>
+            </div>
+            <div class="report-student-details">
+              <h3 id="reportStudentName"></h3>
+              <p id="reportStudentDetails"></p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption class="hint">Student subject performance</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Assessment 1</th>
+                  <th scope="col">Assessment 2</th>
+                  <th scope="col">Exam</th>
+                  <th scope="col">Final Score</th>
+                  <th scope="col">Grade</th>
+                </tr>
+              </thead>
+              <tbody id="reportCardBody"></tbody>
+            </table>
+          </div>
+          <div class="report-card-summary">
+            <div class="panel">
+              <span class="stat-label">Overall Average</span>
+              <strong class="stat-value" id="reportAverage">0</strong>
+            </div>
+            <div class="panel">
+              <span class="stat-label">Overall Grade</span>
+              <strong class="stat-value" id="reportOverallGrade">-</strong>
+            </div>
+            <div class="panel">
+              <span class="stat-label">GPA</span>
+              <strong class="stat-value" id="reportGPA">0.00</strong>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="button" id="printReportBtn">Print Report Card</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- Footer: same markup on every page; the year in #footerYear is filled by ui.js -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h2>Kingston College</h2>
+      <address>2A North Street, Kingston C.S.O., Jamaica<br>Tel: (876) 922-5929</address>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+    </div>
+    <div>
+      <h2>Portal</h2>
+      <ul><li><a href="login.html">Portal login</a></li><li><a href="forgot-password.html">Forgot password</a></li></ul>
+    </div>
+  </div>
+  <div class="container copyright">&copy; <span id="footerYear">2026</span> Kingston College School Portal. A UTech, Jamaica CIT2011 student project.</div>
+</footer>
+<!-- Scripts: ui.js runs on every page; the page script (if any) holds that page's logic -->
+<script src="../js/ui.js"></script>
+<script src="../js/teacher.js"></script>
+</body>
+</html>

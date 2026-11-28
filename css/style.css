@@ -1,0 +1,311 @@
+/* Kingston College (2A North Street, Kingston) | CIT2011 Web Programming Group Project
+  Group members (name | ID# | lab day/time):
+    Member 1 (UI/UX and Master Layout): Prakash Jackson | 2304766 | Monday 6:00-8:00pm
+    Member 2 (Authentication & State Database): Aryann Buddoo | 2111004 | Monday 6:00-8:00pm
+    Member 3 (Administrative Interface Developer): Dejonte Maxwell | 2301519 | Monday 6:00-8:00pm
+    Member 4 (Instructor Workflow Specialist): Miessa Wright | 2300715 | Monday 6:00-8:00pm
+  File: style.css - the single stylesheet for the whole site (tokens, typography, layout, navbar, footer, forms, dashboards, sign-in pages and the teacher dashboard).
+  Links to: every html file in ../html/; the menu class .open is set by ../js/ui.js; the teacher dashboard rules are driven by ../js/teacher.js */
+
+/* 1. Design tokens: colours, spacing and fonts as CSS variables. Every other rule reads them with var(--name), so change the look here only. */
+:root{
+  --purple-900:#2a0e44; --purple-700:#4b1d76; --purple-500:#7a3fb3; --purple-100:#efe8f7;
+  --white:#fff; --ink:#1d1230; --muted:#5d5170; --danger:#a3123a;
+  --radius:6px; --max-width:72rem; --gap:1.5rem;
+  --font-head:Georgia,"Times New Roman",serif;
+  --font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+
+/* 2. Base: reset, page flex layout (keeps the footer at the bottom), headings, links, .container/.section wrappers, skip link and .sr-only. Used by every page. */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important} /* makes the hidden attribute win over .btn/.status display rules */
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;font:1rem/1.65 var(--font-body);color:var(--ink);background:var(--white);display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+img{max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;color:var(--purple-900);margin:0 0 .6rem}
+h1{font-size:clamp(2rem,6vw,3.4rem)} h2{font-size:clamp(1.5rem,4vw,2.1rem)} h3{font-size:1.2rem}
+p{max-width:65ch;margin:0 0 1rem}
+a{color:var(--purple-700)}
+:focus-visible{outline:3px solid var(--purple-500);outline-offset:2px}
+.container{width:min(100% - 2rem,var(--max-width));margin-inline:auto}
+.section{padding:3rem 0}
+.section--tint{background:var(--purple-100)}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--white);padding:.5rem 1rem;z-index:10}
+.skip-link:focus{left:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* 3. Buttons: .btn and its variants. Used by the hero (index.html), every form, the dashboards and the sign-in pages. */
+.btn{display:inline-block;padding:.7rem 1.4rem;border:2px solid var(--purple-700);border-radius:var(--radius);background:var(--purple-700);color:var(--white);font:600 1rem var(--font-body);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--purple-900);border-color:var(--purple-900)}
+.btn--light{background:var(--white);color:var(--purple-900);border-color:var(--white)}
+.btn--light:hover{background:var(--purple-100);border-color:var(--purple-100)}
+.btn--outline{background:transparent;color:var(--white);border-color:var(--white)}
+.btn--outline:hover{background:var(--white);color:var(--purple-900)}
+.btn--secondary{background:var(--white);color:var(--purple-700);border-color:var(--purple-700)}
+.btn--secondary:hover{background:var(--purple-100);color:var(--purple-900);border-color:var(--purple-900)}
+
+/* 4. Navbar: .site-header, .nav and .nav-menu. Same markup on every page; ui.js adds .open to #navMenu for the mobile menu. */
+.site-header{position:sticky;top:0;z-index:5;background:var(--purple-900);color:var(--white)}
+.nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:.6rem 0}
+.brand{display:flex;align-items:center;gap:.75rem;color:var(--white);text-decoration:none;font:700 1.1rem var(--font-head)}
+.crest{width:2.75rem;height:2.75rem;border-radius:50%;background:var(--white);object-fit:contain;overflow:hidden;font-size:.55rem;color:var(--purple-900)}
+.nav-toggle{display:inline-flex;flex-direction:column;gap:5px;padding:.6rem;background:none;border:2px solid var(--white);border-radius:var(--radius);cursor:pointer}
+.nav-toggle span{display:block;width:1.4rem;height:2px;background:var(--white)}
+.nav-menu{display:none;flex-basis:100%;list-style:none;margin:0;padding:0}
+.nav-menu.open{display:block}
+.nav-menu a{display:block;padding:.75rem .5rem;color:var(--white);text-decoration:none;border-bottom:1px solid var(--purple-700)}
+.nav-menu a:hover,.nav-menu a[aria-current="page"]{background:var(--purple-700)}
+.nav-menu .nav-login{background:var(--white);color:var(--purple-900);font-weight:700;border-radius:var(--radius);margin-top:.5rem;text-align:center}
+
+/* 5. Hero and page banner: .hero is only on index.html; .page-banner is the purple title strip on every other page. */
+.hero{background:linear-gradient(135deg,var(--purple-900),var(--purple-700)),url("../images/kc-campus.jpg") center/cover;background-blend-mode:multiply;color:var(--white);padding:4rem 0}
+.hero h1{color:var(--white);border-left:6px solid var(--white);padding-left:1rem;max-width:18ch}
+.hero p{font-size:1.15rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.page-banner{background:var(--purple-700);color:var(--white);padding:2.5rem 0}
+.page-banner h1{color:var(--white);margin:0}
+
+/* 6. Grid helpers: .grid, .panel cards and the .facts definition list (index.html 'at a glance'). */
+.grid{display:grid;gap:var(--gap)}
+.panel{background:var(--white);border:1px solid #d9cdea;border-top:5px solid var(--purple-700);border-radius:var(--radius);padding:1.25rem}
+.facts{display:grid;gap:.25rem 1.5rem;margin:0}
+.facts dt{font-weight:700;color:var(--purple-700)}
+.facts dd{margin:0 0 .75rem}
+
+/* 7. About page: the history timeline, the on-page link row and the tag lists (core values, subjects). */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:4px solid var(--purple-700)}
+.timeline li{margin-bottom:1.25rem;padding-left:.5rem}
+.timeline strong{font-family:var(--font-head);color:var(--purple-700)}
+.page-links{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:0;padding:1rem 0 0}
+.tag-list{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0}
+.tag-list li{background:var(--purple-100);color:var(--purple-900);border:1px solid #d9cdea;border-radius:999px;padding:.25rem .75rem;font-size:.9rem}
+
+/* 8. Tables: about.html directory plus the admin, teacher and finance tables. .empty-row is the 'no records' row built by admin.js. */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--purple-900);color:var(--white);text-align:left}
+th,td{padding:.65rem .75rem;border-bottom:1px solid #d9cdea}
+tbody tr:nth-child(even){background:var(--purple-100)}
+.empty-row td{text-align:center;padding:2rem 1rem;color:var(--muted)}
+
+/* 9. Forms: .form, .field, .error and .status. Used by contact, admin, finance, teacher and sign-in pages; .error and .status text is written by contact.js, admin.js, teacher.js and auth.js. */
+.form{display:grid;gap:1rem}
+.field label{display:block;font-weight:600;margin-bottom:.25rem}
+input,select,textarea{width:100%;padding:.65rem;border:2px solid #b9a5d1;border-radius:var(--radius);font:inherit;background:var(--white);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--purple-500)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--danger)}
+.error{display:block;min-height:1.2em;color:var(--danger);font-size:.9rem}
+.hint{color:var(--muted);font-size:.9rem}
+.check{display:flex;gap:.5rem;align-items:flex-start}
+.check input{width:auto;margin-top:.35rem}
+.status{padding:.75rem 1rem;border-left:5px solid var(--purple-700);background:var(--purple-100);border-radius:var(--radius)}
+.status[hidden]{display:none}
+.status--success{border-left-color:#145a32;background:#e3f5ea}
+.status--error{border-left-color:var(--danger);background:#fdedec;color:var(--danger)}
+
+/* 10. Footer: .site-footer. Same markup on every page; the year is filled by ui.js. */
+.site-footer{background:var(--purple-900);color:var(--white);padding:2.5rem 0 1rem;margin-top:auto}
+.site-footer a{color:var(--white)}
+.footer-grid{display:grid;gap:1.5rem}
+.footer-grid h2{font-size:1.1rem;color:var(--white)}
+.footer-grid ul{list-style:none;margin:0;padding:0}
+.copyright{border-top:1px solid var(--purple-700);margin-top:1.5rem;padding-top:1rem;font-size:.9rem}
+
+/* 11. Admin dashboard: stat cards, data grids, status badges and small table buttons. Built for admin-dashboard.html and reused by teacher-dashboard.html and finance-dashboard.html. */
+.stat-card{display:flex;flex-direction:column;gap:.25rem}
+.stat-label{font-size:.9rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.stat-value{font-family:var(--font-head);font-size:2rem;color:var(--purple-900);line-height:1.1}
+.stat-value--paid{color:#145a32}
+.stat-value--due{color:var(--danger)}
+
+.admin-layout{align-items:start}
+.form-row-2{gap:.75rem}
+.form-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.25rem}
+
+.grid-header{display:flex;flex-direction:column;gap:1rem;margin-bottom:1.25rem}
+.grid-controls{display:grid;gap:.75rem}
+
+.badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.3;white-space:nowrap}
+.badge--active,.badge--paid{background:#e3f5ea;color:#145a32;border:1px solid #a9dfbf}
+.badge--pending{background:#fef5e7;color:#7e5109;border:1px solid #f9e79f}
+.badge--hold,.badge--outstanding{background:#fdedec;color:var(--danger);border:1px solid #f5b7b1}
+.badge--graduated{background:var(--purple-100);color:var(--purple-900);border:1px solid #d9cdea}
+
+.table-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+.btn-xs{padding:.3rem .65rem;font-size:.85rem;font-weight:600;border-radius:var(--radius);border:1px solid var(--purple-700);background:var(--white);color:var(--purple-700);cursor:pointer}
+.btn-xs:hover:not(:disabled){background:var(--purple-700);color:var(--white)}
+.btn-xs:disabled{opacity:.55;cursor:not-allowed}
+.btn-xs--danger{border-color:var(--danger);color:var(--danger)}
+.btn-xs--danger:hover{background:var(--danger);color:var(--white)}
+
+/* Academic matrix (admin-dashboard.html, built by admin.js): wide editable grade grid. The score boxes share the .grade-input style with the teacher grade table. */
+.grid-controls--3,.matrix-import{align-items:end}
+.matrix-table{min-width:850px}
+.matrix-import{margin-top:1rem}
+.grade-input{width:90px;min-width:70px;padding:.55rem .65rem;text-align:center}
+.grade-input[aria-invalid="true"]{border-color:var(--danger)}
+
+/* 12. Finance dashboard: search cards, ledger tables and balance colours for finance-dashboard.html. */
+.search-panel{margin-top:.5rem}
+.search-bar-grid{margin-bottom:1rem}
+.search-results-meta{margin-bottom:.75rem}
+
+.result-cards{gap:1rem}
+.profile-card{border:1px solid #d9cdea;border-left:5px solid var(--purple-700);border-radius:var(--radius);padding:1rem;background:var(--white);display:flex;flex-direction:column;gap:.5rem}
+.profile-card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.profile-card__id{font-size:.85rem;font-weight:700;color:var(--purple-700)}
+.profile-card__name{font-family:var(--font-head);font-size:1.15rem;color:var(--purple-900);margin:0}
+.profile-card__meta{font-size:.92rem;color:var(--muted);margin:0}
+.profile-card__finance{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding-top:.5rem;border-top:1px solid #efe8f7;font-size:.9rem}
+.profile-card__finance span{display:block;font-size:.78rem;color:var(--muted)}
+
+.finance-layout{align-items:start}
+.finance-tables{display:grid;gap:var(--gap)}
+.num-col{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.balance-due{color:var(--danger);font-weight:700}
+.balance-clear{color:#145a32;font-weight:700}
+/* Flashing update: finance.js adds .row-flash to a ledger row, search card or total when a payment changes it. */
+@keyframes rowFlash{from{background-color:#fff3b0}to{background-color:transparent}}
+.row-flash{animation:rowFlash 1.6s ease-out}
+
+/* 13. Viewer dashboard (viewer-dashboard.html, built by viewer.js): grade lines inside the read-only search cards and the bar reports. */
+.profile-card__grades{display:grid;gap:.15rem;padding-top:.5rem;border-top:1px solid #efe8f7;font-size:.9rem}
+.report-bars{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.75rem}
+.report-bars li{display:grid;grid-template-columns:1fr;gap:.25rem;align-items:center}
+.bar-track{display:block;height:1rem;background:var(--purple-100);border-radius:999px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:var(--purple-700);border-radius:999px;transition:width .3s}
+@media (min-width:768px){.report-bars li{grid-template-columns:12rem 1fr 15rem}}
+
+/* 14. Authentication pages: login.html, security-question.html, forgot-password.html. Same tokens, .panel, .form, .field and .btn as the rest of the site; only the narrow centred card is new. Messages come from showAuthBanner() in auth.js. */
+.auth-wrap{display:grid;justify-items:center}
+.auth-panel{width:min(100%,32rem);display:grid;gap:1rem}
+.auth-panel h2,.auth-panel p{margin:0}
+.auth-panel .btn{width:100%}
+.auth-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-size:.95rem}
+.auth-badge{background:var(--purple-100);color:var(--purple-900);border:1px solid #d9cdea;border-radius:var(--radius);padding:.5rem .75rem;font-weight:600}
+.auth-question{font-weight:700;color:var(--purple-900)}
+.auth-step-box{display:grid;gap:1rem;padding-top:1rem;border-top:1px solid #d9cdea}
+
+/* 15. Responsive breakpoints (mobile-first): wider layouts for the navbar, grids, footer, contact page and dashboards. */
+@media (min-width:768px){
+  .nav-toggle{display:none}
+  .nav-menu{display:flex!important;flex-basis:auto;gap:.25rem;align-items:center}
+  .nav-menu a{border:0;border-radius:var(--radius);padding:.5rem .9rem}
+  .nav-menu .nav-login{margin:0 0 0 .5rem}
+  .grid--2{grid-template-columns:repeat(2,1fr)}
+  .grid--3{grid-template-columns:repeat(3,1fr)}
+  .facts{grid-template-columns:max-content 1fr}
+  .facts dd{margin:0}
+  .footer-grid{grid-template-columns:2fr 1fr 1fr}
+  .contact-layout{grid-template-columns:3fr 2fr}
+  .grid-controls{grid-template-columns:2fr 1fr}
+  .grid-controls--3{grid-template-columns:2fr 1fr 1fr}
+}
+@media (min-width:1024px){
+  .admin-layout{grid-template-columns:1fr 1.85fr}
+  .finance-layout{grid-template-columns:1fr 2fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row-flash{animation:none}.bar-fill{transition:none}}
+@media print{.site-header,.site-footer,.nav-toggle{display:none}}
+
+/* 16. Teacher dashboard (teacher-dashboard.html): page-specific rules for the grade table, report card and print layout. Kept after the global rules so they can override them; driven by teacher.js. */
+/* 16.1 Teacher overview: equal-height KPI cards (#teacherStudentCount, #teacherSubjectCount, #teacherGradeCount). */
+.teacher-stats{align-items:stretch}
+
+/* 16.2 Teacher filters: spacing for #teacherGradeForm and the look of the disabled cascading dropdowns that teacher.js enables step by step. */
+#teacherGradeForm{margin-top:1rem}
+
+/* Keep disabled cascading dropdowns visually clear */
+#classSelect:disabled,#studentSelect:disabled{opacity:.65;cursor:not-allowed}
+
+/* 16.3 Grade table (#gradeTable): wide table, score inputs created by createScoreInput() in teacher.js, final score and letter grade cells. */
+.teacher-grade-table{min-width:850px}
+
+/* Assessment weighting text */
+.teacher-grade-table .weight{display:block;margin-top:.2rem;font-size:.75rem;font-weight:600;color:var(--muted)}
+
+/* Score input fields inside the grade matrix */
+.teacher-grade-table input[type="number"]{width:90px;min-width:70px;padding:.55rem .65rem;text-align:center}
+
+/* Prevent extremely large values */
+.teacher-grade-table input[type="number"]:focus{outline:2px solid var(--purple-500);outline-offset:1px}
+
+/* Calculated score */
+.final-score{font-family:var(--font-head);font-weight:700;color:var(--purple-900)}
+
+/* Letter grade */
+.grade-letter{display:inline-block;min-width:2rem;padding:.2rem .5rem;border-radius:var(--radius);background:var(--purple-100);color:var(--purple-900);font-weight:700;text-align:center}
+
+/* 16.4 Grade actions: Save Grades and Clear Grades buttons (#saveGradesBtn, #clearGradesBtn). */
+.teacher-grade-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+
+/* 16.5 Empty grade table message row. */
+.empty-row{text-align:center;color:var(--muted);padding:2rem 1rem}
+
+/* 16.6 Report card (#reportCard): header, table, summary panels and print button built by generateReportCard() in teacher.js. */
+.report-card-panel{overflow:hidden}
+
+/* Report card heading */
+.report-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.25rem}
+
+/* Report card table */
+.report-card .table-wrap{margin-top:1rem}
+
+/* Report card summary */
+.report-card-summary{display:grid;gap:1rem;margin-top:1.5rem}
+
+/* Summary cards should not have excessive spacing */
+.report-card-summary .panel{margin:0}
+
+/* Report card buttons */
+.report-card-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+
+/* 16.7 Status messages: #teacherStatus and #reportStatus, written by showStatus() in teacher.js. */
+#teacherStatus,#reportStatus{margin-top:1rem}
+
+/* 16.8 Responsive layout: three-column report summary on wider screens; two-column layout comes from .admin-layout in style.css. */
+
+/* The Admin Dashboard uses the global responsive grid rules from style.css. These rules add only Teacher-specific adjustments. */
+@media (min-width:768px){
+  .report-card-summary{grid-template-columns:repeat(3,1fr)}
+}
+
+@media (min-width:1024px){
+  /* Keep the grade-management area balanced with the Admin Dashboard's two-column layout. */
+  .admin-layout{align-items:start}
+}
+
+/* 16.9 Mobile: stacks buttons and headings on small screens. */
+@media (max-width:767px){
+  .teacher-grade-table{min-width:780px}
+  .teacher-grade-actions{flex-direction:column}
+  .teacher-grade-actions .btn{width:100%}
+  .report-card-header{flex-direction:column}
+  .report-card-actions{flex-direction:column}
+  .report-card-actions .btn{width:100%}
+}
+
+/* 16.10 Printable report card: hides the site chrome so window.print() (printReportBtn in teacher.js) prints only the report card. */
+@media print{
+  /* Hide the normal website interface when printing the report card. */
+  .site-header,.site-footer,.page-banner,.teacher-stats,#filterHeading,#teacherGradeForm,.teacher-grade-actions,.grid-header .grid-controls,.report-card-actions,#reportStatus{display:none!important}
+
+  body{background:#ffffff}
+
+  .section,.section--tint{padding:0;background:#ffffff}
+
+  .container{width:100%;max-width:none}
+
+  .panel{border:0;padding:0}
+
+  .report-card-panel{border:0}
+
+  .report-card{display:block!important}
+
+  .report-card-summary{grid-template-columns:repeat(3,1fr)}
+
+  .report-card .table-wrap{overflow:visible}
+
+  .report-card table{width:100%}
+}

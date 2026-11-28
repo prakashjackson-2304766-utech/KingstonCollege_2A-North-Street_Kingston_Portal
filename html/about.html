@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- Kingston College (2A North Street, Kingston) | CIT2011 Web Programming Group Project
+  Group members (name | ID# | lab day/time):
+    Member 1 (UI/UX and Master Layout): Prakash Jackson | 2304766 | Monday 6:00-8:00pm
+    Member 2 (Authentication & State Database): Aryann Buddoo | 2111004 | Monday 6:00-8:00pm
+    Member 3 (Administrative Interface Developer): Dejonte Maxwell | 2301519 | Monday 6:00-8:00pm
+    Member 4 (Instructor Workflow Specialist): Miessa Wright | 2300715 | Monday 6:00-8:00pm
+  File: about.html - school history, mission and values, academics, school life, admissions steps and the filterable teacher directory.
+  Links to: ../js/shared.js, ../js/auth.js (teacher accounts), ../js/ui.js, ../js/about.js (fills the teacher table), contact.html (admissions enquiries) -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="History, mission, academics, school life, admissions and teacher directory of Kingston College, Kingston, Jamaica.">
+<title>About Us | Kingston College Portal</title>
+<link rel="icon" type="image/png" href="../images/kc-crest.png">
+<!-- Shared helpers, then the state database and sign-in logic (auth.js also runs the route guard) -->
+<script src="../js/shared.js"></script>
+<script src="../js/auth.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<!-- Skip link: lets keyboard users jump to #mainContent -->
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<!-- Navbar: same markup on every page; the hamburger button is wired by ui.js and Log out clears the session (ui.js) -->
+<header class="site-header">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img class="crest" src="../images/kc-crest.png" alt="KC crest" width="44" height="44"><span>Kingston College</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" aria-current="page">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a class="nav-login" href="login.html">Portal login</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="mainContent">
+  <!-- Page banner: purple title strip -->
+  <section class="page-banner"><div class="container"><h1>About Kingston College</h1></div></section>
+  <!-- On-page links: jump to each section below (the ids are on the section headings) -->
+  <nav class="container" aria-label="On this page">
+    <ul class="page-links">
+      <li><a href="#historyTitle">History</a></li>
+      <li><a href="#valuesTitle">Mission and values</a></li>
+      <li><a href="#academicsTitle">Academics</a></li>
+      <li><a href="#lifeTitle">School life</a></li>
+      <li><a href="#admissionsTitle">Admissions</a></li>
+      <li><a href="#staffTitle">Teacher directory</a></li>
+    </ul>
+  </nav>
+
+  <!-- History: text on the left and a timeline list on the right -->
+  <section class="section" aria-labelledby="historyTitle">
+    <div class="container grid grid--2">
+      <div>
+        <h2 id="historyTitle">Our history</h2>
+        <p>Kingston College Campus was founded on April 16, 1925, by the Right Reverend Percival William Gibson 
+          (alongside then-Bishop of Jamaica G.F.C. DeCarteret) to widen access to secondary education for young men in Jamaica, 
+          particularly those from working- and lower-middle-class backgrounds who otherwise had limited opportunities beyond 
+          primary school. Opening with 49 boys at East and North Streets under the motto Fortis Cadere Cedere Non Potest 
+          ("The brave may fall, but never yield") and the school color purple, it quickly built a reputation for academic rigor,
+           discipline, and athletic achievement.
+        </p>
+        <p>Kingston College expanded significantly over the decades, relocating to Clovelly Park on North Street in 1934 and 
+          acquiring the Kingston College Melbourne Park Campus on Upper Elleston Road in 1963 to accommodate growing enrollment 
+          and lower-form students. Under the leadership of founder Percival Gibson—who served as headmaster until 1955 after 
+          becoming the first native Anglican Bishop of Jamaica—and his successor, longtime master Douglas Forrest, the i
+          nstitution grew to produce multiple Rhodes Scholars alongside numerous national champions in track and field, football, 
+          and academic competitions.
+        </p>
+      </div>
+      <ol class="timeline" aria-label="Timeline of key dates">
+        <li><strong>1925</strong><br>Opens on East Street with 49 students.</li>
+        <li><strong>1934</strong><br>Moves to new buildings at Clovelly Park, North Street.</li>
+        <li><strong>Mid-1950s</strong><br>Percival Gibson becomes Bishop of Jamaica and hands the school to Douglas Forrest.</li>
+        <li><strong>1963</strong><br>Melbourne Park campus is bought on Upper Elletson Road.</li>
+        <li><strong>1964</strong><br>First Jamaican high school to run at the Penn Relays.</li>
+        <li><strong>2025</strong><br>Kingston College turns 100.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Mission, vision and core values: three .panel cards -->
+  <section class="section section--tint" aria-labelledby="valuesTitle">
+    <div class="container">
+      <h2 id="valuesTitle">Mission, vision and values</h2>
+      <div class="grid grid--3">
+        <article class="panel"><h3>Mission</h3><p>To help every young man reach his potential through classroom learning and activities outside it, to treat learning as a lifelong habit, and to build Christian moral values in the Anglican tradition.</p></article>
+        <article class="panel"><h3>Vision</h3><p>The vision for Kingston College Campus centers on developing well-balanced 
+          young men of integrity, character, and leadership who contribute to public life and productive citizenship. 
+          Established in 1925 by the Right Reverend Percival Gibson as an Anglican high school for boys in Kingston, 
+          the school's founding and ongoing vision emphasizes accessible secondary education, holistic development, and 
+          resilience under its motto, Fortis Cadere Cedere Non Potest ("The brave may fall, but never yield").</p></article>
+        <article class="panel">
+          <h3>Core values</h3>
+          <p>The founding headmaster wanted to shape Christian gentlemen with these qualities:</p>
+          <ul class="tag-list"><li>Sound character</li><li>Discipline</li><li>Hard work</li><li>Honesty</li><li>Morality</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academics: how the curriculum is organised and the subjects this portal records (the same list as SCHOOL_SUBJECTS in auth.js) -->
+  <section class="section" aria-labelledby="academicsTitle">
+    <div class="container grid grid--2">
+      <div>
+        <h2 id="academicsTitle">Academics and curriculum</h2>
+        <p>Boys move from 1st Form to 5th Form and can continue into Lower and Upper 6th. The curriculum follows the Caribbean Examinations Council, with CSEC at the end of 5th Form and CAPE in the sixth form.</p>
+        <p>This portal tracks grades with the same weighting in every subject: two assessments worth 20% each and an exam worth 60%.</p>
+      </div>
+      <div>
+        <h3>Subjects recorded in this portal</h3>
+        <ul class="tag-list">
+          <li>Mathematics</li><li>English Language</li><li>Physics</li><li>Chemistry</li><li>Biology</li>
+          <li>Information Technology</li><li>Principles of Business</li><li>Spanish</li><li>History</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- School life and community: houses, sport, music, campuses, old boys and scholarship -->
+  <section class="section section--tint" aria-labelledby="lifeTitle">
+    <div class="container">
+      <h2 id="lifeTitle">School life and community</h2>
+      <div class="grid grid--3">
+        <article class="panel"><h3>Houses</h3><p>Every student belongs to one of five houses: Gibson, Forrest, Douglas, Ramson or Hardie. Houses compete in sports and school events.</p></article>
+        <article class="panel"><h3>Athletics and sport</h3><p>A record-setting number of Boys and Girls Championships titles, and a long tradition on the track.</p></article>
+        <article class="panel"><h3>Music</h3><p>The Kingston College Chapel Choir has performed across Jamaica and abroad.</p></article>
+        <article class="panel"><h3>Two campuses</h3><p>The larger North Street campus and the Melbourne Park campus on Upper Elletson Road together serve about 1,900 boys.</p></article>
+        <article class="panel"><h3>Old boys</h3><p>The Kingston College Old Boys' Association (KCOBA) keeps graduates connected to the school.</p></article>
+        <article class="panel"><h3>Scholarship</h3><p>The school counts four Rhodes Scholars among its old boys, beginning with Leroy Murad.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admissions: numbered steps for enquiring, with a button that links to contact.html -->
+  <section class="section" aria-labelledby="admissionsTitle">
+    <div class="container">
+      <h2 id="admissionsTitle">Admissions</h2>
+      <p>Entry requirements and dates are set by the school office, so this portal does not list them. To start an enquiry:</p>
+      <ol>
+        <li>Open the Contact Us page.</li>
+        <li>Choose <strong>Admissions</strong> as the enquiry type.</li>
+        <li>Include the student's age and current school in your message.</li>
+        <li>Wait for the school to reply by email. The office is open Monday to Friday, 8:00 a.m. to 4:00 p.m.</li>
+      </ol>
+      <a class="btn" href="contact.html">Make an admissions enquiry</a>
+    </div>
+  </section>
+
+  <!-- Teacher directory: the #subjectFilter dropdown and the #teacherBody rows are filled by about.js from the teacher login accounts plus sample staff -->
+  <section class="section section--tint" aria-labelledby="staffTitle">
+    <div class="container">
+      <h2 id="staffTitle">Teacher directory</h2>
+      <p class="hint">Sample data for the project. Staff names are fictional.</p>
+      <div class="field">
+        <label for="subjectFilter">Filter by subject</label>
+        <select id="subjectFilter"><option value="">All subjects</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="hint">Teachers and their assigned subjects</caption>
+          <thead><tr><th scope="col">Teacher</th><th scope="col">Subject</th><th scope="col">Department</th></tr></thead>
+          <tbody id="teacherBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- Footer: same markup on every page; the year in #footerYear is filled by ui.js -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h2>Kingston College</h2>
+      <address>2A North Street, Kingston C.S.O., Jamaica<br>Tel: (876) 922-5929</address>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+    </div>
+    <div>
+      <h2>Portal</h2>
+      <ul><li><a href="login.html">Portal login</a></li><li><a href="forgot-password.html">Forgot password</a></li></ul>
+    </div>
+  </div>
+  <div class="container copyright">&copy; <span id="footerYear">2026</span> Kingston College School Portal. A UTech, Jamaica CIT2011 student project.</div>
+</footer>
+<!-- Scripts: ui.js runs on every page; the page script (if any) holds that page's logic -->
+<script src="../js/ui.js"></script>
+<script src="../js/about.js"></script>
+</body>
+</html>

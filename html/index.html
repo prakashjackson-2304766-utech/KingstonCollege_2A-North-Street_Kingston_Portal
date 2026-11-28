@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Kingston College (2A North Street, Kingston) | CIT2011 Web Programming Group Project
+  Group members (name | ID# | lab day/time):
+    Member 1 (UI/UX and Master Layout): Prakash Jackson | 2304766 | Monday 6:00-8:00pm
+    Member 2 (Authentication & State Database): Aryann Buddoo | 2111004 | Monday 6:00-8:00pm
+    Member 3 (Administrative Interface Developer): Dejonte Maxwell | 2301519 | Monday 6:00-8:00pm
+    Member 4 (Instructor Workflow Specialist): Miessa Wright | 2300715 | Monday 6:00-8:00pm
+  File: index.html - home page: introduces the school and the three portal roles.
+  Links to: ../js/shared.js, ../js/auth.js, ../js/ui.js, about.html, contact.html, login.html, ../images/kc-crest.png -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kingston College school portal: entry point for administrators, teachers and authorised viewers.">
+<title>Home | Kingston College Portal</title>
+<link rel="icon" type="image/png" href="../images/kc-crest.png">
+<!-- Shared helpers, then the state database and sign-in logic (auth.js also runs the route guard) -->
+<script src="../js/shared.js"></script>
+<script src="../js/auth.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<!-- Skip link: lets keyboard users jump to #mainContent -->
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<!-- Navbar: same markup on every page; the hamburger button is wired by ui.js and Log out clears the session (ui.js) -->
+<header class="site-header">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img class="crest" src="../images/kc-crest.png" alt="KC crest" width="44" height="44"><span>Kingston College</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a class="nav-login" href="login.html">Portal login</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="mainContent">
+  <!-- Hero: school motto and two buttons that link to login.html and about.html -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container">
+      <h1 id="heroTitle">Fortis cadere, cedere non potest.</h1>
+      <p>The brave may fall, but never yield. Kingston College has taught young men in Kingston since 1925. This portal brings records, grades and fees into one place.</p>
+      <div class="actions">
+        <a class="btn btn--light" href="login.html">Log in to the portal</a>
+        <a class="btn btn--outline" href="about.html">Read our story</a>
+      </div>
+    </div>
+  </section>
+  <!-- School at a glance: definition list of key facts -->
+  <section class="section" aria-labelledby="glanceTitle">
+    <div class="container">
+      <h2 id="glanceTitle">The school at a glance</h2>
+      <dl class="facts">
+        <dt>Founded</dt><dd>16 April 1925, with 49 students</dd>
+        <dt>Founder</dt><dd>Bishop Percival Gibson, first headmaster</dd>
+        <dt>Campuses</dt><dd>North Street (main) and Melbourne Park, Upper Elletson Road</dd>
+        <dt>School colours</dt><dd>Purple and white</dd>
+        <dt>Students</dt><dd>About 1,900 boys</dd>
+      </dl>
+    </div>
+  </section>
+  <!-- Role cards: what administrators, teachers and authorised viewers can do (three .panel cards) -->
+  <section class="section section--tint" aria-labelledby="rolesTitle">
+    <div class="container">
+      <h2 id="rolesTitle">What each role can do in the portal</h2>
+      <div class="grid grid--3">
+        <article class="panel"><h3>Administrator</h3><p>Register students, manage grades across subjects and keep the tuition ledger up to date.</p></article>
+        <article class="panel"><h3>Teacher</h3><p>Choose a subject, enter grades for the whole class and generate report cards.</p></article>
+        <article class="panel"><h3>Authorised viewer</h3><p>Search profiles, grades and fee statements. Records are read-only.</p></article>
+      </div>
+    </div>
+  </section>
+  <!-- Call to action: button that links to contact.html -->
+  <section class="section" aria-labelledby="ctaTitle">
+    <div class="container">
+      <h2 id="ctaTitle">Questions about admissions or fees?</h2>
+      <p>Send the school a message and the right office will reply.</p>
+      <a class="btn" href="contact.html">Contact the school</a>
+    </div>
+  </section>
+</main>
+<!-- Footer: same markup on every page; the year in #footerYear is filled by ui.js -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h2>Kingston College</h2>
+      <address>2A North Street, Kingston C.S.O., Jamaica<br>Tel: (876) 922-5929</address>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+    </div>
+    <div>
+      <h2>Portal</h2>
+      <ul><li><a href="login.html">Portal login</a></li><li><a href="forgot-password.html">Forgot password</a></li></ul>
+    </div>
+  </div>
+  <div class="container copyright">&copy; <span id="footerYear">2026</span> Kingston College School Portal. A UTech, Jamaica CIT2011 student project.</div>
+</footer>
+<!-- Scripts: ui.js runs on every page; the page script (if any) holds that page's logic -->
+<script src="../js/ui.js"></script>
+</body>
+</html>
