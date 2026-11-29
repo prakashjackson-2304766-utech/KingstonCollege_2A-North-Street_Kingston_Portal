@@ -28,10 +28,7 @@
   const financeStatus = document.getElementById("financeStatus");
   const transactionTableBody = document.getElementById("transactionTableBody");
 
-  // =====================================================================================================
   // 1. DATA: students, fee accounts and receipts (all created by auth.js, shared with admin.js and viewer.js)
-  // =====================================================================================================
-
   // loadStudents(): reads the student list that admin.js maintains (kcStudents).
   function loadStudents() {
     return readStore(DB_KEYS.STUDENTS, []);
@@ -73,10 +70,7 @@
     element.classList.add("row-flash");
   }
 
-  // =====================================================================================================
   // 2. PAYMENT FORM VALIDATION
-  // =====================================================================================================
-
   // getErrorText(field): plain-language error for one payment form field. Uses the data-error text in finance-dashboard.html.
   function getErrorText(field) {
     const validity = field.validity;
@@ -112,10 +106,7 @@
     field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") showError(field); });
   });
 
-  // =====================================================================================================
   // 3. UNIVERSAL SEARCH CARDS
-  // =====================================================================================================
-
   // buildProfileCard(record): builds one student card (ID, form, name, payment badge, house, campus, email, billed, paid, balance).
   function buildProfileCard(record) {
     const card = document.createElement("article");
@@ -200,10 +191,8 @@
     searchResultCards.replaceChildren(...matches.map(buildProfileCard));
   }
 
-  // =====================================================================================================
-  // 4. LEDGER TABLE, STUDENT DROPDOWN AND TRANSACTION LOG
-  // =====================================================================================================
 
+  // 4. LEDGER TABLE, STUDENT DROPDOWN AND TRANSACTION LOG
   // buildLedgerRow(record): builds one ledger row (ID, student, fee, paid, balance, status badge, Select button).
   // The Select button (data-select-id) is handled by the click listener in section 5.
   function buildLedgerRow(record) {
@@ -322,10 +311,8 @@
     renderTransactions();
   }
 
-  // =====================================================================================================
-  // 5. POSTING A PAYMENT AND PAGE EVENTS
-  // =====================================================================================================
 
+  // 5. POSTING A PAYMENT AND PAGE EVENTS
   // Post payment: validate the form, refuse a duplicate receipt number or a payment larger than the balance, then add the amount to the
   // student's fee account (kcLedger), save the receipt (kcTransactions), sync the student's status in kcStudents when fully paid,
   // redraw the page and flash the changed row and totals so the new status is easy to see.
