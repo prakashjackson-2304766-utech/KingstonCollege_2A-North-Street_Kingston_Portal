@@ -31,10 +31,8 @@
   // READ-ONLY RULE: this file only ever READS from the shared database (readStore). It never calls writeStore, never saves anything
   // and has no forms that change records, so an authorised viewer cannot alter students, grades or fees.
 
-  // =====================================================================================================
-  // 1. DATA (read from the shared database created by auth.js)
-  // =====================================================================================================
 
+  // 1. DATA (read from the shared database created by auth.js)
   // loadViewerData(): reads students (kcStudents), grades (kcGrades) and fee accounts (kcLedger) and joins students with their fee
   // accounts using mergeStudentAccounts() from shared.js. The merge result is used for display only and is never saved.
   function loadViewerData() {
@@ -44,10 +42,7 @@
     return { records: merged.records, grades };
   }
 
-  // =====================================================================================================
   // 2. KPI CARDS
-  // =====================================================================================================
-
   // renderViewerStats(data): fills the three KPI cards: students on the register, grades recorded, and the share of fees collected.
   function renderViewerStats(data) {
     viewerStudentCount.textContent = data.records.length;
@@ -59,10 +54,7 @@
     viewerCollectedRate.textContent = billed ? Math.round((paid / billed) * 100) + "%" : "0%";
   }
 
-  // =====================================================================================================
   // 3. UNIVERSAL SEARCH MATRIX: profile, grades and fee statement in one card
-  // =====================================================================================================
-
   // buildViewerCard(record, studentGrades): builds one read-only card: profile details, every saved grade and the fee statement.
   function buildViewerCard(record, studentGrades) {
     const card = document.createElement("article");
@@ -151,10 +143,7 @@
     viewerResults.replaceChildren(...matches.map((record) => buildViewerCard(record, data.grades[record.id])));
   }
 
-  // =====================================================================================================
   // 4. REPORTING PLATFORM: bar reports built from the stored records
-  // =====================================================================================================
-
   // buildReportRows(type, data, form): returns the bars for the chosen report as { label, value, max, text } objects.
   // subjectAverage = average final score per subject, enrolment = students per form, feeStatus = Paid / Pending / Outstanding counts,
   // gradeSpread = how many A to F grades have been given. The form filter does not apply to the enrolment report.
@@ -227,10 +216,7 @@
     }));
   }
 
-  // =====================================================================================================
   // 5. FILTERS, EVENTS AND FIRST DRAW
-  // =====================================================================================================
-
   // populateFormFilters(): fills #viewerFormFilter and #reportFormFilter from SCHOOL_FORMS (defined in auth.js).
   function populateFormFilters() {
     [viewerFormFilter, reportFormFilter].forEach((select) => {
