@@ -7,10 +7,7 @@
   File: auth.js - central state database and sign-in system: storage keys, sample data, login, security question, password recovery, three roles (admin, teacher, viewer) and the route guard that protects the dashboards.
   Links to: every html page (loaded in the head after shared.js); login.html, security-question.html and forgot-password.html (their form ids); the dashboards through the portal-role meta tag; admin.js, teacher.js, finance.js, viewer.js, about.js and contact.js through DB_KEYS, readStore and writeStore; the Log out link in ui.js clears the session keys */
 
-// =====================================================================================================
 // 1. STORAGE KEYS AND SCHOOL DATA
-// =====================================================================================================
-
 // DB_KEYS: every browser-storage key used by the whole site, in one place, so no page invents its own.
 // The first group lives in localStorage (survives closing the browser); SESSION and PENDING_SECURITY live in sessionStorage.
 const DB_KEYS = {
@@ -50,10 +47,7 @@ const SCHOOL_SUBJECTS = [
   "Information Technology", "Principles of Business", "Spanish", "History"
 ];
 
-// =====================================================================================================
 // 2. SAMPLE DATA (saved to browser storage the first time any page loads)
-// =====================================================================================================
-
 // Demo accounts. initializePortalDatabase() saves these to localStorage (kcUsers); login.html, security-question.html and
 // forgot-password.html all read them. Each account has a username, password, role, security question and security answer
 // (answers are not case-sensitive). To add or change an account, edit this list and change CURRENT_SEED_VERSION above.
@@ -153,10 +147,7 @@ const DEFAULT_GRADES = {
   "KC-2026-006": { "Mathematics": makeGradeRecord(55, 61, 58) }
 };
 
-// =====================================================================================================
 // 3. STATE DATABASE (browser storage helpers and first-load set-up)
-// =====================================================================================================
-
 // isValidRole(role): true only for admin, teacher or viewer. Used everywhere a role is read.
 function isValidRole(role) {
   return typeof role === "string" && ALLOWED_ROLES.includes(role);
@@ -204,10 +195,7 @@ function initializePortalDatabase() {
   seedStoreIfMissing(DB_KEYS.CONTACT_MESSAGES, []);
 }
 
-// =====================================================================================================
 // 4. BANNER HELPERS (messages on the sign-in pages)
-// =====================================================================================================
-
 // showAuthBanner(message, variant): shows a message in #authBanner on login, security-question and forgot-password pages.
 // variant is 'error' or 'success'.
 function showAuthBanner(message, variant = "error") {
@@ -227,10 +215,7 @@ function clearAuthBanner() {
   banner.hidden = true;
 }
 
-// =====================================================================================================
 // 5. ATTEMPT LIMIT AND LOCKOUT (sessionStorage)
-// =====================================================================================================
-
 // getAttemptRecord(scope, identifier): reads the failed-attempt counter for a login, security-question or recovery attempt.
 function getAttemptRecord(scope, identifier) {
   return readSessionJson(`kcAttempt_${scope}_${identifier.toLowerCase()}`) || { count: 0, lockedUntil: 0 };
@@ -278,10 +263,7 @@ function resetAttemptRecord(scope, identifier) {
   sessionStorage.removeItem(`kcAttempt_${scope}_${identifier.toLowerCase()}`);
 }
 
-// =====================================================================================================
 // 6. SESSION TOKENS AND ROUTE GUARD HELPERS
-// =====================================================================================================
-
 // createSessionTokenString(): makes the random token text stored in the session.
 function createSessionTokenString() {
   return "tok_" + Date.now() + "_" + Math.random().toString(36).substring(2, 12);
@@ -373,10 +355,7 @@ function clearRoleToken() {
   window.location.href = "login.html";
 }
 
-// =====================================================================================================
 // 7. LOGIN PAGE (login.html)
-// =====================================================================================================
-
 // initLoginFlow(): step 1 on login.html. Checks username and password (#loginForm), applies the lockout rule,
 // then opens security-question.html. A user who is already signed in is sent straight to their dashboard.
 function initLoginFlow() {
@@ -441,10 +420,7 @@ function initLoginFlow() {
   });
 }
 
-// =====================================================================================================
 // 8. SECURITY QUESTION PAGE (security-question.html)
-// =====================================================================================================
-
 // initSecurityQuestionFlow(): step 2 on security-question.html. Shows the user's question (#sqQuestionText), checks #sqAnswer,
 // then issues the session and opens the dashboard for that role.
 function initSecurityQuestionFlow() {
@@ -515,10 +491,7 @@ function initSecurityQuestionFlow() {
   });
 }
 
-// =====================================================================================================
 // 9. PASSWORD RECOVERY PAGE (forgot-password.html)
-// =====================================================================================================
-
 // initForgotPasswordFlow(): forgot-password.html. 'Find account' matches username plus account ID and reveals #recStepTwo;
 // the form then checks the security answer and saves the new password to kcUsers.
 function initForgotPasswordFlow() {
@@ -648,10 +621,7 @@ function initForgotPasswordFlow() {
   });
 }
 
-// =====================================================================================================
 // 10. ROUTE GUARD AND PAGE START-UP
-// =====================================================================================================
-
 // enforcePageGuard(): protects the dashboards. Each protected page has <meta name="portal-role" content="admin"> (or "teacher,admin", "viewer")
 // in its head, before this script. If nobody is signed in the user is sent to login.html; if a different role is signed in
 // (for example a teacher opening admin-dashboard.html) they are blocked and sent to their own dashboard.
