@@ -42,10 +42,8 @@
   const matrixTableBody = document.getElementById("matrixTableBody");
   const matrixStatus = document.getElementById("matrixStatus");
 
-  // =====================================================================================================
+ 
   // 1. STUDENT REGISTRY: storage
-  // =====================================================================================================
-
   // loadStudents(): reads the student list from the shared database (kcStudents, created by auth.js).
   // Used by every function below; teacher.js, finance.js and viewer.js read the same list.
   function loadStudents() {
@@ -57,10 +55,7 @@
     writeStore(DB_KEYS.STUDENTS, students);
   }
 
-  // =====================================================================================================
   // 2. STUDENT REGISTRY: live validation
-  // =====================================================================================================
-
   // getErrorText(field): plain-language error for one form field, including the duplicate Student ID check.
   // Uses the data-error text set in admin-dashboard.html.
   function getErrorText(field) {
@@ -105,10 +100,7 @@
     });
   }
 
-  // =====================================================================================================
   // 3. STUDENT REGISTRY: table
-  // =====================================================================================================
-
   // getBadgeClass(status): picks the coloured badge class for a student enrolment status.
   function getBadgeClass(status) {
     const badges = {
@@ -245,11 +237,8 @@
     });
     inboxTableBody.replaceChildren(...rows);
   }
-
-  // =====================================================================================================
+  
   // 4. STUDENT REGISTRY: create, edit and delete
-  // =====================================================================================================
-
   // Submit: validate all fields, then create a new student (unshift) or update the one being edited, save and redraw the table.
   studentForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -365,10 +354,7 @@
     if (button.dataset.action === "delete") deleteStudent(button.dataset.id);
   });
 
-  // =====================================================================================================
   // 5. ACADEMIC MATRIX: grade grid for any subject (admin-dashboard.html, section 'Academic matrix')
-  // =====================================================================================================
-
   // showMatrixStatus(message, type): shows a message in #matrixStatus; type is 'success' or 'error'.
   function showMatrixStatus(message, type) {
     matrixStatus.textContent = message;
@@ -554,10 +540,7 @@
     if (row) refreshScoreRow(row);
   });
 
-  // =====================================================================================================
   // 6. FIRST DRAW OF THE PAGE
-  // =====================================================================================================
-
   // Student table, KPI cards, contact inbox and the grade matrix filters.
   populateMatrixFilters();
   matrixTableBody.replaceChildren(buildEmptyRow(7, "Choose a subject and press Load grid."));
