@@ -41,10 +41,7 @@
   // The signed-in user (issued by auth.js). Teachers only see the subjects assigned to their account; admins see every subject.
   const session = getActiveRoleToken();
 
-  // =====================================================================================================
   // 1. DATA: students, grades and the teacher's subjects
-  // =====================================================================================================
-
   // loadStudents(): reads the student list that admin.js maintains (kcStudents).
   function loadStudents() {
     return readStore(DB_KEYS.STUDENTS, []);
@@ -73,10 +70,7 @@
     teacherStatus.hidden = false;
   }
 
-  // =====================================================================================================
   // 2. CASCADING DROPDOWNS: subject, then form, then (optionally) one student
-  // =====================================================================================================
-
   // populateSubjects(): fills #subjectSelect with the subjects from getAvailableSubjects().
   function populateSubjects() {
     subjectSelect.replaceChildren(new Option("Select subject", ""), ...availableSubjects.map((subject) => new Option(subject, subject)));
@@ -109,10 +103,7 @@
     studentSelect.disabled = !classSelect.value;
   }
 
-  // =====================================================================================================
   // 3. GRADE TABLE: batch entry for a whole class
-  // =====================================================================================================
-
   // buildEmptyRow(text): the 'no records' row for the grade table.
   function buildEmptyRow(text) {
     const row = document.createElement("tr");
@@ -230,10 +221,7 @@
     showStatus("Scores cleared on screen. Press Save Grades to store the empty scores, or reload the class to undo.", "success");
   }
 
-  // =====================================================================================================
   // 4. REPORT CARD
-  // =====================================================================================================
-
   // populateReportStudents(): fills #reportStudentSelect with every registered student for the report card section.
   function populateReportStudents() {
     const students = loadStudents().sort((a, b) => a.name.localeCompare(b.name));
@@ -283,11 +271,8 @@
     reportGPA.textContent = gpa.toFixed(2);
     reportCard.hidden = false;
   }
-
-  // =====================================================================================================
+  
   // 5. KPI CARDS
-  // =====================================================================================================
-
   // updateDashboardStats(): sets the three KPI cards: students on the register, subjects this user can grade,
   // and how many grades the user's subjects have recorded so far.
   function updateDashboardStats() {
@@ -301,10 +286,8 @@
     teacherGradeCount.textContent = recorded;
   }
 
-  // =====================================================================================================
-  // 6. EVENT LISTENERS AND FIRST DRAW
-  // =====================================================================================================
 
+  // 6. EVENT LISTENERS AND FIRST DRAW
   // Choosing a subject fills the forms, choosing a form fills the students, and each button runs the matching function above.
   // Typing in a score box recalculates that row. Print calls window.print().
   subjectSelect.addEventListener("change", populateForms);
