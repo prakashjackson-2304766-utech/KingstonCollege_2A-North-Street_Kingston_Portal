@@ -7,7 +7,7 @@
   File: shared.js - shared helper functions: grade calculations, score-row helpers for the grade tables, and tuition helpers.
   Links to: loaded in the head of every html page before auth.js; used by auth.js (sample grades), admin.js, teacher.js, finance.js and viewer.js */
 
-// ===== GRADE CALCULATIONS (used by admin.js, teacher.js, viewer.js and the sample data in auth.js) =====
+//GRADE CALCULATIONS (used by admin.js, teacher.js, viewer.js and the sample data in auth.js) 
 
 // calculateFinalScore(assessment1, assessment2, exam): weighted final score, 20% + 20% + 60%.
 // The same weights are shown in the table headings of teacher-dashboard.html and admin-dashboard.html.
@@ -43,7 +43,7 @@ function makeGradeRecord(assessment1, assessment2, exam) {
   return { assessment1, assessment2, exam, finalScore, grade, gpa: getGPAValue(grade) };
 }
 
-// ===== SCORE ROW HELPERS (the grade tables in admin-dashboard.html and teacher-dashboard.html share these) =====
+//SCORE ROW HELPERS (the grade tables in admin-dashboard.html and teacher-dashboard.html share these)
 
 // createScoreInput(type, value, label): builds one 0-100 number input for a grade table.
 // type is assessment1, assessment2 or exam; label becomes the accessible name of the input.
@@ -98,8 +98,7 @@ function refreshScoreRow(row) {
   gradeCell.textContent = getLetterGrade(finalScore);
 }
 
-// ===== TUITION HELPERS (used by finance.js and viewer.js) =====
-
+// TUITION HELPERS (used by finance.js and viewer.js) 
 // DEFAULT_ANNUAL_FEE: standard yearly school fee in JMD, used when a student has no ledger entry yet.
 const DEFAULT_ANNUAL_FEE = 65000;
 
